@@ -15,26 +15,21 @@ WeChatClient wechatClient = new WeChatClient(Logger logger)
 
 既然是微信客户端的实现，必定是要登录的
 
-main方法实现了 `Launch` 接口以辅助登录，其中实现的逻辑如下
+`Launch` 接口封装了登录的细节，你可以实现该接口以创建客户端对象
 
 ``` java
-    default WeChatClient login(Logger logger){
-
-        infoLogo(); 
-
-        WeChatLogin weChatLogin = new WeChatLogin(logger); 
-
-        weChatLogin.login();
-
-        BaseRequest loginInfo = weChatLogin.getLoginInfo();
-
-        WeChatClient weChatClient = new WeChatClient(logger);
-
-        weChatClient.initWeChatCore(loginInfo);
-
-        return weChatClient;
+public class CreateWeChatClient implements Launch {
+    public static void main(String[] args) {
+        WeChatClient weChatClient = new CreateWeChatClient().createWeChatClient();
     }
+    
+    public WeChatClient createWeChatClient(){
+        return login(LoggerFactory.getLogger("wechat-client"));
+    }
+}
 ```
+
+如果有需要，你也可以查看WeChatLogin类加入自己的逻辑
 
 得到WeChatClient对象后，调用初始化方法
 
