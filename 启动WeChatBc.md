@@ -25,7 +25,7 @@ java -jar WeChatBc-[版本号]-SNAPSHOT.jar
 
 ![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/4483c6f6-5b73-456e-8c89-1998c30a61b7)
 
-当然，如果条件允许。推荐在docker容器内运行，稍后我会将镜像发布
+推荐在docker容器内运行，稍后我会将镜像发布
 
 ## 其他
 
