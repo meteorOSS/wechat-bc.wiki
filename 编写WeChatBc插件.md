@@ -126,6 +126,8 @@ description: '这是一个示例插件，展示了怎么编写wechatbc插件'
 
 还记得我们要干什么吗?想要让bot根据特定的消息回复内容，我们只需要监听 `ReceiveMessageEvent` 事件就好了
 
+#### 监听器,事件
+
 wechatbc将 `接收消息` `拍一拍` 等封装成了一系列事件，`ReceiveMessageEvent` 为接收消息时传唤
 
 新增一个类 `ReceiveMessageListener`
