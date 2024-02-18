@@ -197,9 +197,17 @@ public class ReceiveMessageListener implements Listener {
 
 ![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/0b925afd-d921-4555-9263-3b53f2a54340)
 
+### 载入插件
+
 打包为jar，放入wechatbc的plugins文件夹
 
 ![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/3afca801-c039-441e-a469-cb7a63daae4a)
 
 重启服务
+
+![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/bc74589f-e1c3-46ef-9943-dbe45383579d)
+
+可以看到，我们的插件已经载入了。效果如下
+
+![dc215c3298cf6edb432e6aeafaedc9b](https://github.com/meteorOSS/WeChatBc/assets/61687266/aaf70c16-b419-495e-a401-6bf5bde35b59)
 
