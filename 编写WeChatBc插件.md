@@ -70,7 +70,7 @@
 
 ![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/89166ffe-93dd-42c0-8ae7-538e0638e292)
  
-## 插件主类
+### 插件主类
 
 新增一个类 `PluginMain` (其实叫什么都好啦) ,这是插件的入口类
 
@@ -96,7 +96,7 @@ public class PluginMain extends BasePlugin {
 
 作为插件的主类，必须继承自BasePlugin，这样才会被WeChatBc所识别，getLogger()会取得插件的日志对象，打印一行输出
 
-还记得我们要干什么吗？别着急，在这之前还有很重要的一步，我们必须要让WeChatBc知道它是一个插件，怎么做呢？
+接下来是最重要的一步，我们必须要让WeChatBc知道它是一个插件，怎么做呢？
 
 ### 声明插件
 
@@ -122,6 +122,82 @@ description: '这是一个示例插件，展示了怎么编写wechatbc插件'
 
 ![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/dc2057a3-f612-44ed-a8c5-45f726f0e955)
 
-.....
+### 实现功能
 
+还记得我们要干什么吗?想要让bot根据特定的消息回复内容，我们只需要监听 `ReceiveMessageEvent` 事件就好了
+
+wechatbc将 `接收消息` `拍一拍` 等封装成了一系列事件，`ReceiveMessageEvent` 为接收消息时传唤
+
+新增一个类 `ReceiveMessageListener`
+
+``` java
+public class ReceiveMessageListener implements Listener {
+
+    // 插件主类
+    private PluginMain pluginMain;
+
+    public ReceiveMessageListener(PluginMain pluginMain){
+        this.pluginMain = pluginMain;
+    }
+
+    @EventHandler
+    public void onReceiveMessage(ReceiveMessageEvent receiveMessageEvent){
+        // 获取消息文本
+        String content = receiveMessageEvent.getContent();
+
+        // 消息的完整响应
+        Message message = receiveMessageEvent.getMessage();
+
+        // 取得消息的发送者
+        String fromUserName = message.getFromUserName();
+
+        if("今夕是何年".equalsIgnoreCase(content)){
+
+            // 获得客户端对象
+            WeChatClient weChatClient = pluginMain.getWeChatClient();
+
+            // 获得当前年份
+            Calendar instance = Calendar.getInstance();
+            int year = instance.get(Calendar.YEAR);
+
+            // 回复消息给发送者
+            weChatClient.getWeChatCore().getHttpAPI().sendMessage(fromUserName,String.valueOf(year));
+            
+        }
+
+    }
+}
+```
+
+等等，这一大坨是什么?且听小生慢慢道来
+
+作为监听器类必须要实现 `Listener` 接口
+
+`@EventHandler` 注解指定该方法为事件监听
+
+`ReceiveMessageEvent` 是具体监听的事件
+
+在方法体内编写你的逻辑，如上便实现了我们的需求，当事件触发时，判断消息是否为 "今夕是何年"，如果是则回复当前的年份
+
+接下来，把监听器注册到插件上，修改主类的 `onEnable` 方法
+
+``` java
+    @Override
+    public void onEnable() {
+        getLogger().info("插件载入啦");
+        // 注册监听器
+        ReceiveMessageListener receiveMessageListener = new ReceiveMessageListener(this);
+        getWeChatClient().getEventManager().registerPluginListener(this,receiveMessageListener);
+    }
+```
+
+如此，就大功告成了，此时我们的插件结构长这样
+
+![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/0b925afd-d921-4555-9263-3b53f2a54340)
+
+打包为jar，放入wechatbc的plugins文件夹
+
+![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/3afca801-c039-441e-a469-cb7a63daae4a)
+
+重启服务
 
