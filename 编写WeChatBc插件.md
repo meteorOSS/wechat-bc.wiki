@@ -110,7 +110,7 @@ main: com.meteor.testplugin.PluginMain
 # 版本号
 version: 1.0
 # 作者列表
-author:
+authors:
   - 'meteor'
 # 描述
 description: '这是一个示例插件，展示了怎么编写wechatbc插件'
