@@ -211,3 +211,7 @@ public class ReceiveMessageListener implements Listener {
 
 ![dc215c3298cf6edb432e6aeafaedc9b](https://github.com/meteorOSS/WeChatBc/assets/61687266/aaf70c16-b419-495e-a401-6bf5bde35b59)
 
+### 其他
+
+如果你仍有疑惑或想要制作更多的效果。可以参考随wechatbc一同发布的插件 [WeChatSetu](https://github.com/meteorOSS/WeChatSetu)
+其中展示了指令注册，视频，图片发送等。文档的篇幅再长也未必有代码的说服力强
