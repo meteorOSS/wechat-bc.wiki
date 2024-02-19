@@ -216,3 +216,78 @@ public class ReceiveMessageListener implements Listener {
 如果你仍有疑惑或想要制作更多的效果。可以参考随wechatbc一同发布的插件 [WeChatSetu](https://github.com/meteorOSS/WeChatSetu)
 
 其中展示了指令注册，视频，图片发送等。文档的篇幅再长也未必有代码的说服力强
+
+## 指令注册
+
+指令，即是特殊的消息，不同的是他可以被控制台输入而不止是微信用户
+
+插件编写指令非常简单，首先在 `plugins.yml` 下引入注册的指令
+
+``` yml
+name: TestPlugin
+...其他内容省略
+commands:
+  - "test"
+  # - '你也可以写更多'
+```
+
+任务的具体逻辑委托给 `CommandExecutor` 接口进行，你需要编写一个实现类
+
+``` java
+public interface CommandExecutor {
+    void onCommand(CommandSender sender, String[] args);
+}
+```
+
+重写 `onCommand` 方法来实现你自己的逻辑，其中的参数解释如下
+
+### 指令执行者
+`CommandSender sender` 指令的执行者,区分有 `控制台(ConsoleSender)` `微信用户(ContactSender)`
+
+例如你只想让控制台执行
+
+``` java
+    @Override
+    public void onCommand(CommandSender commandSender, String[] strings) {
+        if(!(commandSender instanceof ConsoleSender)){
+            commandSender.sendMessage("该指令仅能由控制台执行");
+            return;
+        }
+    }
+```
+
+或者你想看看是不是用户操作的，并确定其是否有具体的权限
+
+``` java
+    @Override
+    public void onCommand(CommandSender commandSender, String[] strings) {
+        if(commandSender instanceof ContactSender){
+            ContactSender contactSender = (ContactSender) commandSender;
+            // 获得执行指令的用户
+            Contact contact = contactSender.getContact();
+            // 权限判断 (这里只是举个例子，我们判断了用户的微信昵称是不是 mmeteor
+            if(!contact.getNickName().equalsIgnoreCase("mmeteor")){
+                contactSender.sendMessage("你没有权限进行!");
+                return;
+            }
+            // 通过后的逻辑....
+        }
+    }
+```
+
+### 指令参数
+
+`args` 为指令的参数，例如对于指令 `/test arg arg1` 参数便是[arg,arg1]
+
+合理使用args属性，能让你以 **子指令* 的形式少注册很多coomands
+
+
+### 完成指令注册
+
+最后，为你的指令委托处理类
+
+``` java
+getCommand("test").setCommandExecutor(CommandExecutor);
+```
+
+就大功告成了，最后，如果指令是由用户发出，需要以 /指令 参数 的格式 (例如 /test arg1)
