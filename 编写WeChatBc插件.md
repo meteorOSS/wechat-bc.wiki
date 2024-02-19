@@ -12,27 +12,19 @@
 
 ### 引入wechatbc作为依赖
 
-目前只能使用本地引入的方式，稍后会将依赖发布至中央仓库
-
-在src下新建一个lib文件夹(当然看你自己习惯),将最新的wechatbc粘贴到里面
-
-此时结构是这样
-
-![image](https://github.com/meteorOSS/WeChatBc/assets/61687266/648096a0-34ff-45e6-92c5-fc747ba89671)
-
 打开pom.xml，导入依赖
 
 ``` xml
     <dependencies>
         <dependency>
             <groupId>com.meteor</groupId>
-            <artifactId>wechatbc</artifactId>
-            <version>1.0.6</version>
-            <scope>system</scope>
-            <systemPath>${basedir}/src/lib/WeChatBc-1.0.6-SNAPSHOT.jar</systemPath>
+            <artifactId>wechat-bc</artifactId>
+            <version>[版本号]</version>
         </dependency>
     </dependencies>
 ```
+
+具体的版本号请查阅 [https://github.com/meteorOSS/wechat-bc/packages](https://github.com/meteorOSS/wechat-bc/packages)
 
 此时你的pom.xml可能长这样
 
@@ -56,10 +48,8 @@
     <dependencies>
         <dependency>
             <groupId>com.meteor</groupId>
-            <artifactId>wechatbc</artifactId>
-            <version>1.0.6</version>
-            <scope>system</scope>
-            <systemPath>${basedir}/src/lib/WeChatBc-1.0.6-SNAPSHOT.jar</systemPath>
+            <artifactId>wechat-bc</artifactId>
+            <version>1.0.8-SNAPSHOT</version>
         </dependency>
     </dependencies>
 
