@@ -17,16 +17,25 @@
 打开pom.xml，导入依赖
 
 ``` xml
+    <repositories>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
+```
+
+``` xml
     <dependencies>
         <dependency>
-            <groupId>com.meteor</groupId>
+            <groupId>com.github.meteorOSS</groupId>
             <artifactId>wechat-bc</artifactId>
             <version>[版本号]</version>
         </dependency>
     </dependencies>
 ```
 
-具体的版本号请查阅 [https://github.com/meteorOSS/wechat-bc/packages](https://github.com/meteorOSS/wechat-bc/packages)
+具体的版本号请查阅 [https://jitpack.io/#meteorOSS/wechat-bc](https://jitpack.io/#meteorOSS/wechat-bc)
 
 此时你的pom.xml可能长这样
 
