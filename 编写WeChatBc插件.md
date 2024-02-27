@@ -55,12 +55,18 @@
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-
+    <repositories>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
     <dependencies>
         <dependency>
-            <groupId>com.meteor</groupId>
+            <groupId>com.github.meteorOSS</groupId>
             <artifactId>wechat-bc</artifactId>
-            <version>1.0.8-SNAPSHOT</version>
+            <version>v1.1.3</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 
