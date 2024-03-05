@@ -8,4 +8,4 @@
 
 [编写扩展插件](https://github.com/meteorOSS/WeChatBc/wiki/%E7%BC%96%E5%86%99WeChatBc%E6%8F%92%E4%BB%B6)
 
-时间有限，文档会慢慢补全
+文档可能不是基于最新的提交所编写
